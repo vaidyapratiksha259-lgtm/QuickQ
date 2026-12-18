@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Dashboard | QuickQ</title>
+
+    <link rel="stylesheet" th:href="@{/css/customer-dashboard.css}">
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>Smart Bank</h2>
+            <span>QuickQ</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a th:href="@{/customer/dashboard}" class="active">
+                Dashboard
+            </a>
+
+            <a th:href="@{/customer/book-token}">
+                Book New Token
+            </a>
+
+            <a th:href="@{/customer/my-token}">
+                My Tokens
+            </a>
+
+            <a th:href="@{/}">
+                Home
+            </a>
+
+        </nav>
+
+        <!-- LOGOUT -->
+        <div class="sidebar-bottom">
+
+            <form th:action="@{/logout}" method="post">
+
+                <button type="submit" class="logout-link">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div>
+                <h1>Customer Dashboard</h1>
+                <p>Manage your bank tokens and check your queue status.</p>
+            </div>
+
+            <div class="profile-info">
+
+                <div class="profile-avatar">
+                    <span th:if="${customer.name != null and !customer.name.isEmpty()}"
+                          th:text="${#strings.substring(customer.name,0,1)}">
+                        C
+                    </span>
+                </div>
+
+                <div>
+                    <h3 th:text="${customer.name}">Customer Name</h3>
+                    <p>Customer</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div>
+                <h2>
+                    Welcome,
+                    <span th:text="${customer.name}">Customer</span>!
+                </h2>
+
+                <p>
+                    Welcome to Smart Bank QuickQ.
+                    Book your bank token online and save your valuable time.
+                </p>
+            </div>
+
+            <a th:href="@{/customer/book-token}" class="primary-btn">
+                + Book New Token
+            </a>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">▣</div>
+
+                <div>
+                    <p>My Tokens</p>
+                    <h2 th:text="${#lists.size(tokens)}">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">◷</div>
+
+                <div>
+                    <p>Active Tokens</p>
+
+                    <h2 th:text="${#lists.size(tokens.?[status == 'WAITING' or status == 'CALLED'])}">
+                        0
+                    </h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">✓</div>
+
+                <div>
+                    <p>Available Services</p>
+                    <h2 th:text="${#lists.size(services)}">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTIVE TOKEN -->
+        <section class="active-token-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Your Active Token</h2>
+                    <p>Keep track of your current bank queue.</p>
+                </div>
+
+                <a th:href="@{/customer/my-token}" class="text-link">
+                    View All Tokens →
+                </a>
+
+            </div>
+
+
+            <div class="active-token-card"
+                 th:with="activeToken=${tokens.?[status == 'WAITING' or status == 'CALLED']}">
+
+                <!-- ACTIVE TOKEN AVAILABLE -->
+                <div th:if="${!#lists.isEmpty(activeToken)}">
+
+                    <div class="token-card-top">
+
+                        <div>
+                            <span class="small-label">TOKEN NUMBER</span>
+
+                            <h1 th:text="${activeToken[0].tokenNumber}">
+                                CD-025
+                            </h1>
+                        </div>
+
+                        <span class="status-badge"
+                              th:text="${activeToken[0].status}">
+                            WAITING
+                        </span>
+
+                    </div>
+
+
+                    <div class="token-details">
+
+                        <div>
+                            <span>Bank Service</span>
+
+                            <h3 th:text="${activeToken[0].bankService.serviceName}">
+                                Cash Deposit
+                            </h3>
+                        </div>
+
+
+                        <div>
+                            <span>Estimated Waiting</span>
+
+                            <h3>
+                                <span th:text="${activeToken[0].waitingTime}">
+                                    20
+                                </span>
+                                minutes
+                            </h3>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NO ACTIVE TOKEN -->
+                <div class="no-token"
+                     th:if="${#lists.isEmpty(activeToken)}">
+
+                    <h3>No Active Token</h3>
+
+                    <p>
+                        You have not booked an active token yet.
+                        Book a token to join the queue.
+                    </p>
+
+                    <a th:href="@{/customer/book-token}" class="primary-btn">
+                        Book Your Token
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AVAILABLE SERVICES -->
+        <section class="services-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Available Banking Services</h2>
+                    <p>Select a service to book your token.</p>
+                </div>
+
+            </div>
+
+
+            <div class="services-grid">
+
+                <div class="service-card"
+                     th:each="service : ${services}">
+
+                    <div class="service-icon">▣</div>
+
+                    <h3 th:text="${service.serviceName}">
+                        Cash Deposit
+                    </h3>
+
+                    <p th:text="${service.description}">
+                        Banking service description
+                    </p>
+
+                    <div class="service-time">
+
+                        Average Time:
+
+                        <strong>
+                            <span th:text="${service.averageServiceTime}">
+                                5
+                            </span>
+                            min
+                        </strong>
+
+                    </div>
+
+                    <a th:href="@{/customer/book-token}"
+                       class="service-btn">
+                        Book Token →
+                    </a>
+
+                </div>
+
+                <div th:if="${#lists.isEmpty(services)}"
+                     class="no-token">
+
+                    <h3>No Services Available</h3>
+
+                    <p>Please check again later.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT TOKENS -->
+        <section class="recent-tokens-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>My Recent Tokens</h2>
+                    <p>Check your latest token bookings.</p>
+                </div>
+
+                <a th:href="@{/customer/my-token}" class="text-link">
+                    View All →
+                </a>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>Token Number</th>
+                        <th>Bank Service</th>
+                        <th>Booking Time</th>
+                        <th>Status</th>
+                        <th>Waiting Time</th>
+                    </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                    <tr th:each="token : ${tokens}">
+
+                        <td th:text="${token.tokenNumber}">
+                            CD-025
+                        </td>
+
+                        <td th:text="${token.bankService.serviceName}">
+                            Cash Deposit
+                        </td>
+
+                        <td th:text="${#temporals.format(token.bookingTime,'dd-MM-yyyy HH:mm')}">
+                            11-12-2026
+                        </td>
+
+                        <td>
+                            <span class="table-status"
+                                  th:text="${token.status}">
+                                WAITING
+                            </span>
+                        </td>
+
+                        <td>
+                            <span th:text="${token.waitingTime}">20</span>
+                            min
+                        </td>
+
+                    </tr>
+
+
+                    <tr th:if="${#lists.isEmpty(tokens)}">
+
+                        <td colspan="5" class="empty-message">
+                            No tokens booked yet.
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>
+                © 2026 Smart Bank - QuickQ. All Rights Reserved.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

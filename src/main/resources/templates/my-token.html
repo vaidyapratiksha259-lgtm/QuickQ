@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tokens | QuickQ</title>
+    <link rel="stylesheet" th:href="@{/css/my-token.css}">
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <header class="top-header">
+        <div class="brand">
+            <h2>QuickQ</h2>
+            <p>Smart Bank Queue Management</p>
+        </div>
+
+        <nav>
+            <a th:href="@{/customer/dashboard}">Dashboard</a>
+            <a th:href="@{/customer/book-token}">Book New Token</a>
+            <a th:href="@{/}">Home</a>
+        </nav>
+    </header>
+
+    <main class="content">
+
+        <section class="welcome-card">
+            <h1>My Tokens</h1>
+            <p>View and track all your bank token bookings.</p>
+        </section>
+
+        <div th:if="${success}"
+             class="alert-success"
+             th:text="${success}">
+        </div>
+
+        <div th:if="${error}"
+             class="alert-error"
+             th:text="${error}">
+        </div>
+
+        <section class="token-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Token Booking History</h2>
+                    <p>Check your booking details and current queue position.</p>
+                </div>
+
+                <a th:href="@{/customer/book-token}" class="book-btn">
+                    + Book New Token
+                </a>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Token Number</th>
+                        <th>Bank Service</th>
+                        <th>Booking Date &amp; Time</th>
+                        <th>Queue Position</th>
+                        <th>Status</th>
+                        <th>Waiting Time</th>
+                        <th>Risk Level</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="token : ${tokens}">
+
+                        <td class="token-number"
+                            th:text="${token.tokenNumber}">
+                            CD-025
+                        </td>
+
+                        <td th:text="${token.bankService.serviceName}">
+                            Cash Deposit
+                        </td>
+
+                        <td th:text="${token.bookingTime != null ? #temporals.format(token.bookingTime, 'dd-MM-yyyy HH:mm') : 'N/A'}">
+                            11-12-2026
+                        </td>
+
+                        <td>
+                            <span th:if="${token.queuePosition != null}"
+                                  th:text="${token.queuePosition}">
+                                3
+                            </span>
+
+                            <span th:if="${token.queuePosition == null}">
+                                -
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status"
+                                  th:classappend="${token.status != null ? #strings.toLowerCase(token.status) : 'unknown'}"
+                                  th:text="${token.status}">
+                                WAITING
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong th:text="${token.waitingTime != null ? token.waitingTime : 0}">
+                                20
+                            </strong>
+                            min
+                        </td>
+
+                        <td>
+                            <span th:if="${token.status == 'WAITING' and riskLevels[token.id] != null}"
+                                  th:class="${'risk-badge risk-' + #strings.toLowerCase(riskLevels[token.id])}"
+                                  th:text="${riskLevels[token.id]}">
+                                LOW
+                            </span>
+
+                            <span th:if="${token.status != 'WAITING' or riskLevels[token.id] == null}">
+                                -
+                            </span>
+                        </td>
+
+                        <td>
+                            <form th:if="${token.status == 'WAITING'}"
+                                  th:action="@{/customer/cancel-token}"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="tokenId"
+                                       th:value="${token.id}">
+
+                                <button type="submit"
+                                        class="cancel-btn"
+                                        onclick="return confirm('Are you sure you want to cancel this token?');">
+                                    Cancel Token
+                                </button>
+                            </form>
+
+                            <span th:if="${token.status != 'WAITING'}">
+                                -
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(tokens)}">
+                        <td colspan="8" class="empty-message">
+                            <div class="empty-content">
+                                <h3>No Tokens Found</h3>
+                                <p>You have not booked any tokens yet.</p>
+
+                                <a th:href="@{/customer/book-token}">
+                                    Book Your First Token
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div class="bottom-actions">
+                <a th:href="@{/customer/dashboard}" class="back-btn">
+                    Back to Dashboard
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 QuickQ. All Rights Reserved.
+    </footer>
+
+</div>
+
+</body>
+</html>

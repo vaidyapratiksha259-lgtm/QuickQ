@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Bank | QuickQ</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<header>
+    <div class="logo">
+        <h2>Smart Bank</h2>
+        <span>Powered by QuickQ</span>
+    </div>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+
+        <a th:href="@{/#services}">Available Services</a>
+
+        <a th:href="@{/check-queue}">Check Queue</a>
+
+        <a th:href="@{/login}">Login</a>
+
+        <a th:href="@{/register}">Register</a>
+
+        <a th:href="@{/login}" class="btn">
+            Book Your Token
+        </a>
+    </nav>
+</header>
+
+
+<!-- Home / Hero Section -->
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <h1>Welcome to Smart Bank</h1>
+
+        <h2>QuickQ - Smart Queue Management System</h2>
+
+        <p>
+            Save your valuable time with our online token booking system.
+            Book your bank service token from anywhere and check your
+            queue position and estimated waiting time.
+        </p>
+
+        <a th:href="@{/register}" class="btn">
+            Get Started
+        </a>
+
+        <a th:href="@{/login}" class="btn">
+            Book Your Token
+        </a>
+
+        <a th:href="@{/check-queue}" class="btn">
+            Check Queue
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Available Banking Services -->
+<section id="services" class="services">
+
+    <h2>Available Banking Services</h2>
+
+    <p>
+        Choose from our available banking services.
+    </p>
+
+    <div class="service-container">
+
+        <div class="service-card">
+            <h3>Cash Deposit</h3>
+            <p>
+                Deposit money into your bank account easily.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Cash Withdrawal</h3>
+            <p>
+                Withdraw money from your bank account.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Passbook Update</h3>
+            <p>
+                Update your bank passbook.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Cheque Deposit</h3>
+            <p>
+                Deposit your cheque through our banking service.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>KYC Update</h3>
+            <p>
+                Update your Know Your Customer details.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- How It Works -->
+<section id="how-it-works" class="how-it-works">
+
+    <h2>How QuickQ Works</h2>
+
+    <div class="steps-container">
+
+        <div class="step-card">
+            <h3>01. Register</h3>
+            <p>Create your customer account.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>02. Login</h3>
+            <p>Login using your registered email and password.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>03. Select Service</h3>
+            <p>Choose your required banking service.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>04. Book Token</h3>
+            <p>Generate your digital queue token.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>05. Check Queue</h3>
+            <p>View your queue position and estimated waiting time.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Call To Action -->
+<section class="booking-section">
+
+    <h2>Skip the Long Queue!</h2>
+
+    <p>
+        Book your bank token online and save your valuable time.
+    </p>
+
+    <a th:href="@{/login}" class="btn">
+        Book Your Token Now
+    </a>
+
+</section>
+
+
+<!-- Footer -->
+<footer>
+
+    <h3>Smart Bank - QuickQ</h3>
+
+    <p>
+        Smart Queue Management & Waiting-Time Prediction System
+    </p>
+
+    <p>
+        © 2026 Smart Bank. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

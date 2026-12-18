@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | QuickQ</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+
+<header>
+    <h2>Smart Bank - QuickQ</h2>
+    <a th:href="@{/}" class="home-link">Home</a>
+</header>
+
+<main class="login-container">
+    <div class="login-card">
+
+        <h1>Welcome Back!</h1>
+        <p>Login to your QuickQ account</p>
+
+        <div class="message error"
+             th:if="${param.error}">
+            Invalid email or password. Please try again.
+        </div>
+
+        <div class="message success"
+             th:if="${param.logout}">
+            You have been logged out successfully.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+
+            <label for="email">Email Address</label>
+            <input
+                    type="email"
+                    id="email"
+                    name="username"
+                    placeholder="Enter your email address"
+                    required>
+
+            <label for="password">Password</label>
+            <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p class="register-text">
+            Don't have an account?
+            <a th:href="@{/register}">Register Here</a>
+        </p>
+
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 Smart Bank - QuickQ. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

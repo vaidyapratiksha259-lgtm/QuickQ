@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Staff | QuickQ</title>
+    <link rel="stylesheet" th:href="@{/css/manage-staff.css}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>QuickQ</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav>
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+            <a th:href="@{/admin/add-service}">Add Service</a>
+            <a th:href="@{/admin/manage-services}">Manage Services</a>
+            <a th:href="@{/admin/add-staff}">Add Staff</a>
+            <a class="active" th:href="@{/admin/manage-staff}">Manage Staff</a>
+        </nav>
+
+        <form th:action="@{/logout}" method="post" class="logout-form">
+            <button type="submit" class="logout">Logout</button>
+        </form>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h1>Manage Staff</h1>
+                <p>View, edit and manage your bank service staff members.</p>
+            </div>
+
+            <a class="add-button" th:href="@{/admin/add-staff}">
+                + Add New Staff
+            </a>
+        </header>
+
+        <div class="alert success" th:if="${success}" th:text="${success}"></div>
+        <div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <p>Total Staff Members</p>
+                <h2 th:text="${#lists.size(staffList)}">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Assigned Services</p>
+                <h2 th:text="${staffServiceMap.size()}">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Services</p>
+                <h2 th:text="${#lists.size(services)}">0</h2>
+            </div>
+
+        </section>
+
+        <section class="table-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Staff Directory</h2>
+                    <p>Manage staff information and service assignments.</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Staff Details</th>
+                        <th>Mobile Number</th>
+                        <th>Assigned Service</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="staff : ${staffList}">
+
+                        <td>
+                            <div class="staff-details">
+                                <strong th:text="${staff.name}">Staff Name</strong>
+                                <span th:text="${staff.email}">staff@email.com</span>
+                            </div>
+                        </td>
+
+                        <td th:text="${staff.phone}">0000000000</td>
+
+                        <td>
+                            <span class="service-badge"
+                                  th:if="${staffServiceMap.containsKey(staff.id)}"
+                                  th:text="${staffServiceMap.get(staff.id)}">
+                                Service
+                            </span>
+
+                            <span class="not-assigned"
+                                  th:unless="${staffServiceMap.containsKey(staff.id)}">
+                                Not Assigned
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <a class="edit-button"
+                                   th:href="@{/admin/edit-staff/{id}(id=${staff.id})}">
+                                    Edit
+                                </a>
+
+                                <form th:action="@{/admin/delete-staff/{id}(id=${staff.id})}"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to delete this staff account?');">
+
+                                    <button type="submit" class="delete-button">
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(staffList)}">
+                        <td colspan="4" class="empty-message">
+                            <h3>No Staff Members Found</h3>
+                            <p>Create your first staff account to get started.</p>
+                            <a th:href="@{/admin/add-staff}" class="add-button">
+                                + Create Staff
+                            </a>
+                        </td>
+                    </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

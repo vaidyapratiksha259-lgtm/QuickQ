@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | QuickQ</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <aside class="sidebar">
+        <h2>QuickQ</h2>
+        <p>Admin Panel</p>
+
+        <nav>
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+            <a th:href="@{/admin/add-service}">Add Bank Service</a>
+            <a th:href="@{/admin/manage-services}">Manage Services</a>
+            <a th:href="@{/admin/add-staff}">Add Staff</a>
+            <a th:href="@{/admin/manage-staff}">Manage Staff</a>
+            <a th:href="@{/admin/tokens}">All Token Records</a>
+            <a th:href="@{/admin/reports}">Reports</a>
+            <a th:href="@{/}">Home</a>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+
+            </form>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Welcome to QuickQ Smart Bank Management System</p>
+            </div>
+        </header>
+
+        <section class="summary-cards">
+
+            <div class="summary-card">
+                <h3>Total Users</h3>
+                <h2 th:text="${totalUsers}">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Services</h3>
+                <h2 th:text="${totalServices}">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Tokens</h3>
+                <h2 th:text="${totalTokens}">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Admin Panel</h3>
+                <h2>Active</h2>
+            </div>
+
+        </section>
+
+        <section class="management-section">
+            <h2>Manage Your Bank</h2>
+
+            <div class="management-grid">
+
+                <a th:href="@{/admin/add-service}" class="management-card">
+                    <h3>Add Bank Service</h3>
+                    <p>Add a new banking service.</p>
+                </a>
+
+                <a th:href="@{/admin/manage-services}" class="management-card">
+                    <h3>Manage Services</h3>
+                    <p>View and manage banking services.</p>
+                </a>
+
+                <a th:href="@{/admin/add-staff}" class="management-card">
+                    <h3>Add Staff</h3>
+                    <p>Create a new staff account.</p>
+                </a>
+
+                <a th:href="@{/admin/manage-staff}" class="management-card">
+                    <h3>Manage Staff</h3>
+                    <p>View and manage staff accounts.</p>
+                </a>
+
+                <a th:href="@{/admin/tokens}" class="management-card">
+                    <h3>All Token Records</h3>
+                    <p>View customer token records.</p>
+                </a>
+
+                <a th:href="@{/admin/reports}" class="management-card">
+                    <h3>Reports</h3>
+                    <p>View daily bank queue reports.</p>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

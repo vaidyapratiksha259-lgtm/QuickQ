@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book New Token | QuickQ</title>
+    <link rel="stylesheet" th:href="@{/css/book-token.css}">
+</head>
+<body>
+
+<div class="page-container">
+
+    <header class="top-header">
+        <div class="brand">
+            <h2>QuickQ</h2>
+            <p>Smart Bank Queue Management</p>
+        </div>
+
+        <nav>
+            <a th:href="@{/customer/dashboard}">Dashboard</a>
+            <a th:href="@{/customer/my-token}">My Tokens</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </header>
+
+    <main class="booking-container">
+
+        <div class="page-heading">
+            <h1>Book Your Token</h1>
+            <p>Choose a banking service and generate your queue token online.</p>
+        </div>
+
+        <!-- Success and Error Messages -->
+        <div class="success-message"
+             th:if="${success}"
+             th:text="${success}">
+        </div>
+
+        <div class="error-message"
+             th:if="${error}"
+             th:text="${error}">
+        </div>
+
+        <section class="customer-info">
+            <h3>Customer Information</h3>
+
+            <div class="info-row">
+                <span>Customer Name</span>
+                <strong th:text="${customer.name}">Customer Name</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Email Address</span>
+                <strong th:text="${customer.email}">customer@email.com</strong>
+            </div>
+        </section>
+
+        <section class="services-section">
+            <h3>Available Banking Services</h3>
+
+            <div class="service-list"
+                 th:if="${not #lists.isEmpty(services)}">
+
+                <div class="service-card"
+                     th:each="service : ${services}">
+
+                    <h4 th:text="${service.serviceName}">Service Name</h4>
+
+                    <p th:text="${service.description}">
+                        Service Description
+                    </p>
+
+                    <span>
+                        Average Time:
+                        <strong th:text="${service.averageServiceTime}">10</strong>
+                        minutes
+                    </span>
+
+                </div>
+            </div>
+
+            <p th:if="${#lists.isEmpty(services)}"
+               class="empty-message">
+                No banking services are currently available.
+                Please check again later.
+            </p>
+        </section>
+
+        <section class="booking-form-section"
+                 th:if="${not #lists.isEmpty(services)}">
+
+            <h3>Select Your Service</h3>
+
+            <form th:action="@{/customer/book-token}" method="post">
+
+                <label for="serviceId">Choose Banking Service</label>
+
+                <select id="serviceId" name="serviceId" required>
+                    <option value="">-- Select a Service --</option>
+
+                    <option th:each="service : ${services}"
+                            th:value="${service.id}"
+                            th:text="${service.serviceName}">
+                    </option>
+                </select>
+
+                <button type="submit" class="book-button">
+                    Generate My Token
+                </button>
+
+            </form>
+
+            <p class="note">
+                Your token will be generated after selecting a service.
+                You can check your token and waiting time in My Tokens.
+            </p>
+
+        </section>
+
+        <div class="back-link">
+            <a th:href="@{/customer/dashboard}">← Back to Dashboard</a>
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

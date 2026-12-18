@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Dashboard | QuickQ</title>
+
+    <link rel="stylesheet" th:href="@{/css/staff-dashboard.css}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>Quick<span>Q</span></h2>
+            <p>Smart Queue Management</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a th:href="@{/staff/dashboard}" class="active">
+                Dashboard
+            </a>
+
+            <a th:href="@{/staff/token-records}">
+                All Token Records
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="logout-link">Logout</button>
+            </form>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div>
+                <h1>Staff Dashboard</h1>
+                <p>Manage your service queue efficiently.</p>
+            </div>
+
+            <div class="staff-profile">
+                <div class="profile-icon">S</div>
+
+                <div>
+                    <h3 th:text="${staff.name}">Staff Name</h3>
+                    <span>Staff Member</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- MESSAGES -->
+        <div class="alert success-alert"
+             th:if="${successMessage}"
+             th:text="${successMessage}">
+        </div>
+
+        <div class="alert error-alert"
+             th:if="${errorMessage}"
+             th:text="${errorMessage}">
+        </div>
+
+
+        <!-- SERVICE INFORMATION -->
+        <section class="service-banner">
+
+            <div>
+                <span class="section-label">ASSIGNED SERVICE</span>
+
+                <h2 th:text="${bankService.serviceName}">
+                    Service Name
+                </h2>
+
+                <p>
+                    Service Code:
+                    <strong th:text="${bankService.serviceCode}">
+                        CD
+                    </strong>
+                </p>
+            </div>
+
+            <div class="service-status">
+                <span class="status-dot"></span>
+                Active Service
+            </div>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-cards">
+
+            <div class="summary-card">
+                <p>Currently Serving</p>
+
+                <h2 th:if="${currentToken != null}"
+                    th:text="${currentToken.tokenNumber}">
+                    CD-01
+                </h2>
+
+                <h2 th:if="${currentToken == null}">--</h2>
+
+                <span>Current Token</span>
+            </div>
+
+            <div class="summary-card">
+                <p>Waiting Customers</p>
+
+                <h2 th:text="${#lists.size(waitingQueue)}">
+                    0
+                </h2>
+
+                <span>Customers in queue</span>
+            </div>
+
+            <div class="summary-card">
+                <p>Average Service Time</p>
+
+                <h2>
+                    <span th:text="${bankService.averageServiceTime}">
+                        10
+                    </span>
+                    <small>min</small>
+                </h2>
+
+                <span>Per customer</span>
+            </div>
+
+        </section>
+
+
+        <!-- CURRENTLY SERVING -->
+        <section class="content-card current-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Currently Serving</h2>
+                    <p>Customer currently being attended.</p>
+                </div>
+
+                <span class="live-badge">LIVE</span>
+            </div>
+
+            <div class="current-token"
+                 th:if="${currentToken != null}">
+
+                <div class="token-number"
+                     th:text="${currentToken.tokenNumber}">
+                    CD-01
+                </div>
+
+                <div class="customer-details">
+
+                    <h3 th:text="${currentToken.customer.name}">
+                        Customer Name
+                    </h3>
+
+                    <p>Customer Name</p>
+
+                </div>
+
+                <span class="called-status">CALLED</span>
+
+            </div>
+
+            <div class="empty-state"
+                 th:if="${currentToken == null}">
+
+                <h3>No Customer Currently Serving</h3>
+
+                <p>Click Call Next Customer to start serving.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- STAFF ACTIONS -->
+        <section class="content-card actions-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Staff Actions</h2>
+                    <p>Manage the current customer.</p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+
+                <form th:action="@{/staff/call-next}"
+                      method="post">
+
+                    <button type="submit"
+                            class="action-btn call-btn"
+                            th:disabled="${currentToken != null || #lists.isEmpty(waitingQueue)}">
+                        Call Next Customer
+                    </button>
+
+                </form>
+
+
+                <form th:action="@{/staff/complete-current}"
+                      method="post">
+
+                    <button type="submit"
+                            class="action-btn complete-btn"
+                            th:disabled="${currentToken == null}">
+                        Complete Current Token
+                    </button>
+
+                </form>
+
+
+                <form th:action="@{/staff/mark-absent}"
+                      method="post">
+
+                    <button type="submit"
+                            class="action-btn absent-btn"
+                            th:disabled="${currentToken == null}">
+                        Mark Customer Absent
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- WAITING QUEUE -->
+        <section class="content-card queue-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Waiting Queue</h2>
+                    <p>Customers waiting for this service.</p>
+                </div>
+
+                <span class="queue-count"
+                      th:text="${#lists.size(waitingQueue)} + ' Waiting'">
+                    0 Waiting
+                </span>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>Position</th>
+                        <th>Token Number</th>
+                        <th>Customer Name</th>
+                        <th>Booking Time</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="token, status : ${waitingQueue}">
+
+                        <td th:text="${status.count}">1</td>
+
+                        <td class="token-cell"
+                            th:text="${token.tokenNumber}">
+                            CD-02
+                        </td>
+
+                        <td th:text="${token.customer.name}">
+                            Customer Name
+                        </td>
+
+                        <td th:text="${#temporals.format(token.bookingTime, 'hh:mm a')}">
+                            10:30 AM
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(waitingQueue)}">
+
+                        <td colspan="4" class="empty-table">
+                            No customers are waiting currently.
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            QuickQ © 2026 | Smart Queue Management System
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Bank Service | QuickQ</title>
+
+    <link rel="stylesheet" th:href="@{/css/edit-service.css}">
+</head>
+<body>
+
+<header class="header">
+    <div class="brand">
+        <h2>QuickQ</h2>
+        <span>Admin Panel</span>
+    </div>
+
+    <a th:href="@{/admin/dashboard}" class="dashboard-btn">
+        Back to Admin Dashboard
+    </a>
+</header>
+
+<main class="container">
+
+    <section class="form-card">
+
+        <div class="heading">
+            <h1>Edit Bank Service</h1>
+            <p>Update the banking service details below.</p>
+        </div>
+
+        <div class="error-message"
+             th:if="${error}"
+             th:text="${error}">
+        </div>
+
+        <form th:action="@{/admin/update-service}" method="post">
+
+            <input type="hidden" name="id" th:value="${service.id}">
+
+            <div class="form-group">
+                <label for="serviceName">Service Name</label>
+                <input type="text"
+                       id="serviceName"
+                       name="serviceName"
+                       th:value="${service.serviceName}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="serviceCode">Service Code</label>
+                <input type="text"
+                       id="serviceCode"
+                       name="serviceCode"
+                       th:value="${service.serviceCode}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="averageServiceTime">
+                    Average Service Time (Minutes)
+                </label>
+
+                <input type="number"
+                       id="averageServiceTime"
+                       name="averageServiceTime"
+                       min="1"
+                       th:value="${service.averageServiceTime}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Service Description</label>
+
+                <textarea id="description"
+                          name="description"
+                          rows="4"
+                          required
+                          th:text="${service.description}"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="active">Service Status</label>
+
+                <select id="active" name="active" required>
+                    <option value="true"
+                            th:selected="${service.active}">
+                        Active
+                    </option>
+
+                    <option value="false"
+                            th:selected="${!service.active}">
+                        Inactive
+                    </option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="update-btn">
+                    Update Service
+                </button>
+
+                <a th:href="@{/admin/manage-services}" class="cancel-btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

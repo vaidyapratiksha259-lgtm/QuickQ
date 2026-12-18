@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Bank Service | QuickQ</title>
+    <link rel="stylesheet" th:href="@{/css/add-service.css}">
+</head>
+<body>
+
+<div class="page-container">
+
+    <header class="header">
+        <h2>QuickQ - Admin Panel</h2>
+        <a th:href="@{/admin/dashboard}">Back to Dashboard</a>
+    </header>
+
+    <main class="form-container">
+
+        <h1>Add New Bank Service</h1>
+        <p>Add a banking service for customers.</p>
+
+        <form th:action="@{/admin/add-service}" method="post">
+
+            <label for="serviceName">Service Name</label>
+            <input type="text" id="serviceName" name="serviceName"
+                   placeholder="Enter service name" required>
+
+            <label for="serviceCode">Service Code</label>
+            <input type="text" id="serviceCode" name="serviceCode"
+                   placeholder="Enter service code" required>
+
+            <label for="averageServiceTime">Average Service Time (Minutes)</label>
+            <input type="number" id="averageServiceTime"
+                   name="averageServiceTime"
+                   min="1" placeholder="Enter average time" required>
+
+            <label for="description">Service Description</label>
+            <textarea id="description" name="description"
+                      rows="4" placeholder="Enter service description"
+                      required></textarea>
+
+            <label for="active">Service Status</label>
+            <select id="active" name="active" required>
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+            </select>
+
+            <button type="submit">Add Service</button>
+
+        </form>
+
+        <a class="back-link" th:href="@{/admin/dashboard}">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+</div>
+
+</body>
+</html>

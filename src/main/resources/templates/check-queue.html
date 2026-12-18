@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Live Queue Status | QuickQ</title>
+
+    <meta http-equiv="refresh" content="15">
+
+    <link rel="stylesheet" th:href="@{/css/check-queue.css}">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        <div class="logo-icon">Q</div>
+        <div>
+            <h2>Smart Bank</h2>
+            <span>Powered by QuickQ</span>
+        </div>
+    </div>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/login}" class="login-link">Login</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="page-heading">
+
+        <div class="live-label">
+            <span class="live-dot"></span>
+            LIVE QUEUE UPDATES
+        </div>
+
+        <h1>Live Queue <span>Status</span></h1>
+
+        <p>
+            Track current customer queues across all banking services.
+            Plan your visit and save valuable time.
+        </p>
+
+        <div class="refresh-message">
+            <span>↻</span>
+            Automatically refreshes every 15 seconds
+        </div>
+
+    </section>
+
+    <section class="queue-container">
+
+        <div class="queue-card"
+             th:each="item : ${queueDetails}">
+
+            <div class="card-top">
+
+                <div class="service-icon">▣</div>
+
+                <span class="service-badge"
+                      th:text="${item.serviceCode}">
+                    CD
+                </span>
+
+            </div>
+
+            <h2 class="service-name"
+                th:text="${item.serviceName}">
+                Cash Deposit
+            </h2>
+
+            <div class="card-divider"></div>
+
+            <div class="serving-section">
+
+                <div class="info-label">
+                    CURRENTLY SERVING
+                </div>
+
+                <div class="token-display"
+                     th:classappend="${item.currentToken == 'Not Serving'} ? ' not-serving' : ''">
+
+                    <span class="token-dot"></span>
+
+                    <strong th:text="${item.currentToken}">
+                        CD-01
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="stats-row">
+
+                <div class="stat-box">
+
+                    <span class="stat-icon">♙</span>
+
+                    <div>
+                        <p>Customers Waiting</p>
+
+                        <strong th:text="${item.waitingCount}">
+                            3
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="stat-box time-box">
+
+                    <span class="stat-icon">◷</span>
+
+                    <div>
+                        <p>Estimated Wait</p>
+
+                        <strong>
+                            <span th:text="${item.estimatedWaitingTime}">
+                                15
+                            </span>
+                            <small>min</small>
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer">
+                <span class="footer-dot"></span>
+                Queue information is updated automatically
+            </div>
+
+        </div>
+
+        <div class="empty-message"
+             th:if="${#lists.isEmpty(queueDetails)}">
+
+            <div class="empty-icon">▣</div>
+
+            <h3>No Active Banking Services</h3>
+
+            <p>
+                There are currently no active banking services.
+                Please check again later.
+            </p>
+
+        </div>
+
+    </section>
+
+    <div class="back-section">
+        <a th:href="@{/}" class="back-button">
+            <span>←</span> Back to Home
+        </a>
+    </div>
+
+</main>
+
+<footer>
+    <h3>Smart Bank <span>· QuickQ</span></h3>
+    <p>Smart Queue Management System</p>
+    <p class="copyright">
+        © 2026 Smart Bank. All Rights Reserved.
+    </p>
+</footer>
+
+</body>
+</html>

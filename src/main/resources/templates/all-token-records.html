@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Token Records | QuickQ</title>
+
+    <link rel="stylesheet" th:href="@{/css/all-token-records.css}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">Q</div>
+        <div>
+            <h2>QuickQ</h2>
+            <span>Smart Bank Management</span>
+        </div>
+    </div>
+
+    <a th:href="@{/admin/dashboard}" class="dashboard-link">
+        ← Admin Dashboard
+    </a>
+</header>
+
+<main class="page-container">
+
+    <section class="page-heading">
+        <span class="eyebrow">ADMINISTRATION</span>
+        <h1>All Token Records</h1>
+        <p>View and manage customer queue records across all banking services.</p>
+    </section>
+
+    <section class="summary-card">
+        <div>
+            <span>Total Matching Records</span>
+            <h2 th:text="${totalRecords}">0</h2>
+        </div>
+        <div class="summary-icon">▤</div>
+    </section>
+
+    <section class="filter-panel">
+
+        <div class="filter-heading">
+            <div>
+                <h2>Filter Records</h2>
+                <p>Find tokens using service, date or status.</p>
+            </div>
+        </div>
+
+        <form th:action="@{/admin/tokens}" method="get" class="filter-form">
+
+            <div class="filter-field">
+                <label for="serviceId">Banking Service</label>
+
+                <select name="serviceId" id="serviceId">
+                    <option value="">All Services</option>
+
+                    <option th:each="service : ${services}"
+                            th:value="${service.id}"
+                            th:text="${service.serviceName}"
+                            th:selected="${selectedServiceId == service.id.toString()}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="filter-field">
+                <label for="bookingDate">Booking Date</label>
+
+                <input type="date"
+                       id="bookingDate"
+                       name="bookingDate"
+                       th:value="${selectedDate}">
+            </div>
+
+            <div class="filter-field">
+                <label for="status">Token Status</label>
+
+                <select name="status" id="status">
+                    <option value="">All Statuses</option>
+                    <option value="WAITING" th:selected="${selectedStatus == 'WAITING'}">Waiting</option>
+                    <option value="CALLED" th:selected="${selectedStatus == 'CALLED'}">Called</option>
+                    <option value="COMPLETED" th:selected="${selectedStatus == 'COMPLETED'}">Completed</option>
+                    <option value="ABSENT" th:selected="${selectedStatus == 'ABSENT'}">Absent</option>
+                    <option value="CANCELLED" th:selected="${selectedStatus == 'CANCELLED'}">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="filter-button">
+                    Apply Filters
+                </button>
+
+                <a th:href="@{/admin/tokens}" class="reset-button">
+                    Reset
+                </a>
+            </div>
+
+        </form>
+    </section>
+
+    <section class="records-panel">
+
+        <div class="records-heading">
+            <div>
+                <h2>Customer Token History</h2>
+                <p>Complete records from all banking services.</p>
+            </div>
+
+            <span class="record-count"
+                  th:text="${totalRecords} + ' Records'">
+                0 Records
+            </span>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Token Number</th>
+                    <th>Customer Name</th>
+                    <th>Banking Service</th>
+                    <th>Booking Date & Time</th>
+                    <th>Waiting Time</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="token, stat : ${tokens}">
+
+                    <td th:text="${stat.count}">1</td>
+
+                    <td>
+                        <span class="token-number"
+                              th:text="${token.tokenNumber}">
+                            CD-01
+                        </span>
+                    </td>
+
+                    <td th:text="${token.customer != null ? token.customer.name : 'N/A'}">
+                        Customer Name
+                    </td>
+
+                    <td th:text="${token.bankService != null ? token.bankService.serviceName : 'N/A'}">
+                        Cash Deposit
+                    </td>
+
+                    <td th:text="${token.bookingTime != null ? #temporals.format(token.bookingTime, 'dd MMM yyyy, hh:mm a') : 'N/A'}">
+                        13 Dec 2026
+                    </td>
+
+                    <td>
+                        <span th:if="${token.waitingTime != null}"
+                              th:text="${token.waitingTime} + ' min'">
+                            10 min
+                        </span>
+
+                        <span th:if="${token.waitingTime == null}">
+                            N/A
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status-badge"
+                              th:classappend="${token.status != null ? ' status-' + #strings.toLowerCase(token.status) : ''}"
+                              th:text="${token.status}">
+                            WAITING
+                        </span>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(tokens)}">
+                    <td colspan="7" class="no-records">
+                        <div class="empty-icon">▤</div>
+                        <h3>No Token Records Found</h3>
+                        <p>There are no records matching your selected filters.</p>
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <div class="back-area">
+        <a th:href="@{/admin/dashboard}">← Back to Dashboard</a>
+    </div>
+
+</main>
+
+<footer>
+    <h3>QuickQ <span>· Smart Bank</span></h3>
+    <p>Smart Queue Management System</p>
+    <p>© 2026 Smart Bank. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

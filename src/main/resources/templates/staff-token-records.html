@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Token Records | QuickQ</title>
+
+    <link rel="stylesheet" th:href="@{/css/staff-token-records.css}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>Quick<span>Q</span></h2>
+            <p>SMART QUEUE MANAGEMENT</p>
+        </div>
+
+        <div class="nav-heading">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a th:href="@{/staff/dashboard}" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a th:href="@{/staff/token-records}" class="nav-link active">
+                <span class="nav-icon">▤</span>
+                <span>All Token Records</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-divider"></div>
+
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="logout-link">
+                    <span class="nav-icon">↪</span>
+                    <span>Logout</span>
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div class="page-heading">
+                <span class="eyebrow">STAFF WORKSPACE / RECORDS</span>
+                <h1>All Token Records</h1>
+                <p>Track and review the complete token history of your assigned service.</p>
+            </div>
+
+            <div class="staff-profile">
+
+                <div class="profile-icon">S</div>
+
+                <div class="profile-details">
+                    <h3 th:text="${staff.name}">Staff Name</h3>
+                    <span>Staff Member</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ASSIGNED SERVICE -->
+        <section class="service-banner">
+
+            <div class="service-content">
+
+                <div class="service-icon">▣</div>
+
+                <div>
+                    <span class="section-label">YOUR ASSIGNED SERVICE</span>
+
+                    <h2 th:text="${bankService.serviceName}">
+                        Service Name
+                    </h2>
+
+                    <p>
+                        Service Code:
+                        <strong th:text="${bankService.serviceCode}">ACC</strong>
+                    </p>
+                </div>
+
+            </div>
+
+            <a th:href="@{/staff/dashboard}" class="back-btn">
+                <span>←</span> Back to Dashboard
+            </a>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+        <section class="summary-card">
+
+            <div class="summary-content">
+                <div class="summary-label">
+                    <span class="summary-dot"></span>
+                    TOTAL RECORDS FOUND
+                </div>
+
+                <h2 th:text="${#lists.size(tokens)}">0</h2>
+
+                <p>Token records matching your selected filters</p>
+            </div>
+
+            <div class="summary-icon">▤</div>
+
+        </section>
+
+
+        <!-- FILTER SECTION -->
+        <section class="filter-card">
+
+            <div class="filter-heading">
+                <div>
+                    <span class="section-label">SEARCH & FILTER</span>
+                    <h2>Find Token Records</h2>
+                    <p>Filter your service history by token status or booking date.</p>
+                </div>
+            </div>
+
+            <form th:action="@{/staff/token-records}"
+                  method="get"
+                  class="filter-form">
+
+                <div class="filter-group">
+
+                    <label for="status">Token Status</label>
+
+                    <select id="status" name="status">
+
+                        <option value="ALL"
+                                th:selected="${selectedStatus == 'ALL'}">
+                            All Status
+                        </option>
+
+                        <option value="WAITING"
+                                th:selected="${selectedStatus == 'WAITING'}">
+                            Waiting
+                        </option>
+
+                        <option value="CALLED"
+                                th:selected="${selectedStatus == 'CALLED'}">
+                            Called
+                        </option>
+
+                        <option value="COMPLETED"
+                                th:selected="${selectedStatus == 'COMPLETED'}">
+                            Completed
+                        </option>
+
+                        <option value="ABSENT"
+                                th:selected="${selectedStatus == 'ABSENT'}">
+                            Absent
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="date">Booking Date</label>
+
+                    <input type="date"
+                           id="date"
+                           name="date"
+                           th:value="${selectedDate}">
+
+                </div>
+
+
+                <div class="filter-actions">
+
+                    <button type="submit" class="filter-btn">
+                        Apply Filters
+                    </button>
+
+                    <a th:href="@{/staff/token-records}" class="reset-btn">
+                        Reset Filters
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- TOKEN HISTORY -->
+        <section class="records-card">
+
+            <div class="records-heading">
+
+                <div>
+                    <span class="section-label">SERVICE HISTORY</span>
+                    <h2>Token History</h2>
+                    <p>All token bookings for your assigned service.</p>
+                </div>
+
+                <span class="record-count"
+                      th:text="${#lists.size(tokens)} + ' Records'">
+                    0 Records
+                </span>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>Token Number</th>
+                        <th>Customer Name</th>
+                        <th>Service</th>
+                        <th>Booking Date</th>
+                        <th>Booking Time</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                    <tr th:each="token : ${tokens}">
+
+                        <td>
+                            <span class="token-number"
+                                  th:text="${token.tokenNumber}">
+                                ACC-01
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="customer-name"
+                                  th:text="${token.customer.name}">
+                                Customer Name
+                            </span>
+                        </td>
+
+                        <td th:text="${token.bankService.serviceName}">
+                            Accounting
+                        </td>
+
+                        <td th:text="${#temporals.format(token.bookingTime, 'dd MMM yyyy')}">
+                            12 Dec 2026
+                        </td>
+
+                        <td th:text="${#temporals.format(token.bookingTime, 'hh:mm a')}">
+                            10:30 AM
+                        </td>
+
+                        <td>
+                            <span class="status-badge"
+                                  th:classappend="${' status-' + #strings.toLowerCase(token.status)}"
+                                  th:text="${token.status}">
+                                WAITING
+                            </span>
+                        </td>
+
+                    </tr>
+
+
+                    <tr th:if="${#lists.isEmpty(tokens)}">
+
+                        <td colspan="6" class="empty-table">
+
+                            <div class="empty-icon">▤</div>
+
+                            <h3>No Records Found</h3>
+
+                            <p>
+                                No token records match your selected filters.
+                                Try changing the status or booking date.
+                            </p>
+
+                            <a th:href="@{/staff/token-records}" class="empty-reset">
+                                Clear Filters
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            <span>QuickQ © 2026</span>
+            <span>Smart Queue Management System</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
