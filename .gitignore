@@ -37,3 +37,4 @@ build/
 **/application.yml
 **/application.yaml
 .env
+!**/application-example.properties
